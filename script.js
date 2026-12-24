@@ -1,20 +1,32 @@
-const botonAbrir = document.getElementById("abrirRecuerdo");
-const portada = document.getElementById("portada");
-const recuerdo = document.getElementById("recuerdo");
-const musicaFondo = document.getElementById("musicaFondo");
 
-botonAbrir.addEventListener("click", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-    portada.hidden = true;
-    recuerdo.hidden = false;
+    const botonAbrir = document.getElementById("abrirRecuerdo");
+    const portada = document.getElementById("portada");
+    const recuerdo = document.getElementById("recuerdo");
+    const musica = document.getElementById("musicaFondo");
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    botonAbrir.addEventListener("click", function () {
 
-    musicaFondo.play().catch(error => {
-        console.log("No se pudo reproducir la música:", error);
+        // Ocultar la portada
+        portada.hidden = true;
+
+        // Mostrar el recuerdo
+        recuerdo.hidden = false;
+
+        // Llevar la pantalla al recuerdo
+        recuerdo.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        // Intentar reproducir la música
+        if (musica) {
+            musica.play().catch(function (error) {
+                console.log("La reproducción necesita interacción:", error);
+            });
+        }
+
     });
 
 });
